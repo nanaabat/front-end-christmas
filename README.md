@@ -8,7 +8,7 @@ An online Christmas card built with HTML, CSS, and JavaScript.
 
 That link starts working after this branch is merged and GitHub Pages is turned on. The steps are under [Publish on GitHub Pages](#publish-on-github-pages).
 
-The card keeps the 2018 greeting, the blue verse, the Allura and Sofia lettering, and the small row of icons. On a narrow screen the card shrinks and the lines wrap instead of spilling off the page.
+The card keeps the 2018 greeting and the tree, garland, and ornament drawings. Chrome, type, and the card use the shared style in [`design/`](design/README.md): Inter, warm monochrome surfaces, and a light or dark appearance. On a narrow screen the card shrinks and the lines wrap instead of spilling off the page. Appearance follows the system until you pin it with the button in the header.
 
 ## Customize the card
 
@@ -20,16 +20,11 @@ Edit `index.html`.
 - The sign-off is `Love, Aprewa`
 - The verse is the paragraph with class `message`. The word `JESUS` has the class `tasks`. The lines “perfectly fits” and “of every heart” have the class `emphasis`, so they sit a little larger than the lines around them.
 
-### Colors and size
+### Colors, type, and appearance
 
-Change the values at the top of `app.css`.
+Shared colors, type, radii, and spacing live in [`design/tokens.css`](design/tokens.css). The page follows the system light or dark appearance. The header button pins `data-theme="light"` or `data-theme="dark"` on the document.
 
-- `--verse` is the blue of the verse.
-- `--card-width` and `--card-min-height` set the card on a wide screen. A phone still uses the full width minus a small margin.
-- `--overlay` is the dark tint over the card.
-- `--paper` is the green behind the ornament wallpaper.
-- `--gold` colors the border and the icons.
-- `--ink` colors the greeting.
+The card width is set on `.card` in `app.css`. A phone still uses the column width minus the page padding.
 
 ### Pictures
 
@@ -44,7 +39,7 @@ To use your own pictures, replace one of those files, or change its `src` / `url
 
 ### Fonts
 
-`JESUS` uses [Allura](https://fonts.google.com/specimen/Allura). The rest of the verse uses [Sofia](https://fonts.google.com/specimen/Sofia). Both are loaded from Google Fonts in `index.html`. The greeting stays in Times, as it did on the original card. Swap the font names in the stylesheet link and in `app.css` if you want a different pair.
+The page uses [Inter](https://fonts.google.com/specimen/Inter), loaded from Google Fonts in `index.html`. Weights follow the shared scale (425, 525, and 650). Do not embed licensed product fonts. Swap the stylesheet link if you want another freely licensed face, and keep `--font-sans` in `design/tokens.css` in step with it.
 
 ### Snow
 
