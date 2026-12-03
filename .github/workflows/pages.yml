@@ -1,7 +1,7 @@
 # Deploys the card to GitHub Pages.
-# One-time setup: Settings → Pages → Build and deployment → Source: GitHub Actions.
-# Pages stays off until that setting is saved. This workflow cannot turn it on,
-# because GitHub requires a separate token to enable Pages.
+# Settings → Pages → Build and deployment → Source: GitHub Actions.
+# deploy-pages only sees an artifact uploaded by an earlier job, so the
+# build job must finish before deploy runs.
 
 name: Deploy static content to Pages
 
@@ -9,6 +9,7 @@ on:
   push:
     branches:
       - master
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -17,14 +18,11 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -39,6 +37,14 @@ jobs:
           path: .
           include-hidden-files: true
 
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
