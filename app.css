@@ -1,133 +1,271 @@
-html {
-    background: url(file:///Users/nanaabaturkson/Desktop/christmas-balls-wallpapers-59415-5563864.jpg) no-repeat center center fixed;
-    opacity: 10000;
-    -webkit-backface-size: cover;
-    -moz-background-size: cover;
-    -o-background-size: cover;
-    background-size: cover;
-}
-
-body {
-    font: 300 30px/25px Times
+/* Change these to restyle the card. */
+:root {
+  --verse: rgba(57, 163, 216, 0.959);
+  --card-width: 450px;
+  --card-min-height: 545px;
+  --overlay: rgba(7, 6, 8, 0.86);
+  --paper: #0c2618;
+  --gold: #f0d78c;
+  --ink: #ffffff;
 }
 
 *,
-::after:before {
-    box-sizing: border-box
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-.clearfix:after. .clearfix:before {
-    content: '';
-    display: table;
+html {
+  min-height: 100%;
+  background-color: var(--paper);
+  background-image: url("images/christmas-balls.svg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
 }
 
-.clearfix:after. {
-    clear: both;
-    display: block;
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 0 0 2rem;
+  color: var(--ink);
+  font: 300 1.05rem/1.45 "Times New Roman", Times, serif;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 0;
+}
+
+.garland {
+  text-align: center;
+  margin: 1.25rem auto 0;
+  padding: 0 1rem;
+}
+
+.garland img {
+  width: min(320px, 78vw);
+  height: auto;
 }
 
 .muck-up {
-    width: 450px;
-    height: 545px;
-    margin: 5em auto;
-    position: relative;
-    overflow: hiden;
+  width: min(var(--card-width), calc(100% - 2rem));
+  min-height: var(--card-min-height);
+  margin: 1.25rem auto 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(240, 215, 140, 0.4);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
 }
 
 .overlay {
-    background: url(file:///Users/nanaabaturkson/Desktop/original.gif) no-repeat top/contain;
-    position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.16), transparent 26%),
+    radial-gradient(circle at 84% 88%, rgba(240, 215, 140, 0.14), transparent 30%),
+    url("images/sparkle.svg") center / cover no-repeat,
+    var(--overlay);
+  backdrop-filter: blur(1.5px);
 }
 
-.overlay:after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(7, 6, 8, 0.5);
+.top,
+.filter-btn,
+.bottom {
+  position: relative;
+  z-index: 1;
 }
 
-.muck-up>.top {
-    position: relative;
-    min-height: 240px;
-    pedding: 20px;
-    color: #fff;
+.top {
+  padding: 1.15rem 1.25rem 0.25rem;
+  color: var(--ink);
 }
 
-.top .nav span {
-    float: left;
-    display: block;
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2rem;
+  color: var(--gold);
 }
 
-.nav p {
-    margin-top: 0px;
-    display: inline-block;
-    float: left;
-    vertical-align: bottom;
+.nav .ion-android-menu {
+  font-size: 1.45rem;
 }
 
-.ion.android-menu {
-    font-size: 24px;
-    margin-right: 17px;
-}
-
-.nav .ion-ios-outline {
-    font-size: 38px;
-    float: right !important;
+.nav .ion-ios-more-outline {
+  font-size: 1.85rem;
 }
 
 .user-profile {
-    margin-top: 100px;
-    text-align: center;
-    line-height: 50px;
-    font-size: 22px;
+  margin-top: 1.35rem;
+  text-align: center;
 }
 
 .user-profile img {
-    height: 45px;
-    width: 45px;
-    border-radius: 50px;
-    float: center;
-    margin-right: auto;
-    margin-left: auto;
-}
-
-.user-details p {
-    font-size: 11px;
+  width: 72px;
+  height: 72px;
+  max-width: none;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
 .user-details {
-    float: left;
-    margin-top: 12px;
-    vertical-align: bottom;
+  margin-top: 0.85rem;
 }
 
-.user-details h4 {
-    font-size: 200px;
+.user-details h1 {
+  margin: 0;
+  font-family: "Times New Roman", Times, serif;
+  font-size: clamp(1.35rem, 4.6vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
 }
 
-ul.tasks {
-    float: top;
-    float: center;
-    font-family: 'Allura';
-    text-align: center;
-    font-size: 80px;
-    line-height: 100px;
-    font-stretch: extra-condensed;
-    color: rgba(57, 163, 216, 0.959);
+.user-details p {
+  margin: 0.35rem 0 0;
+  font-family: "Times New Roman", Times, serif;
+  font-style: italic;
+  font-size: clamp(0.95rem, 3vw, 1.15rem);
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.9);
 }
 
-ul.safe {
-    float: center;
-    font-family: 'Sofia';
-    text-align: center;
-    line-height: 3px;
-    font-size: 24px;
-    color: rgba(57, 163, 216, 0.959);
+.filter-btn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  margin-top: 1.1rem;
+  padding: 0.35rem 1rem 0.2rem;
+  color: var(--gold);
+  font-size: 1.55rem;
+}
+
+.bottom {
+  padding: 0.35rem 1.25rem 1.6rem;
+  margin-top: auto;
+}
+
+.message {
+  margin: 0;
+  text-align: center;
+  color: var(--verse);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.tasks,
+.safe {
+  display: block;
+}
+
+.tasks {
+  font-family: "Allura", cursive;
+  font-size: clamp(3.4rem, 12vw, 5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0.15rem 0 0.1rem;
+}
+
+.safe {
+  font-family: "Sofia", cursive;
+  font-size: clamp(1.2rem, 4.4vw, 1.55rem);
+  font-weight: 400;
+  line-height: 1.35;
+  margin-top: 0.12rem;
+}
+
+.safe.emphasis {
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  line-height: 1.25;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.snow span {
+  position: absolute;
+  top: -12px;
+  background: #fff;
+  border-radius: 50%;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding-bottom: 1.25rem;
+  }
+
+  .garland {
+    margin-top: 0.75rem;
+  }
+
+  .muck-up {
+    width: calc(100% - 1.25rem);
+    margin-top: 0.75rem;
+    border-radius: 14px;
+  }
+
+  .top {
+    padding-top: 0.9rem;
+  }
+
+  .user-profile {
+    margin-top: 1rem;
+  }
+
+  .filter-btn {
+    gap: 0.85rem;
+    font-size: 1.35rem;
+  }
+
+  html {
+    background-attachment: scroll;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}
+
+@media print {
+  .snow,
+  .garland {
+    display: none;
+  }
+
+  html {
+    background-attachment: scroll;
+  }
+
+  .muck-up {
+    box-shadow: none;
+  }
 }

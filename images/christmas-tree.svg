@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Decorated Christmas tree">
+  <defs>
+    <radialGradient id="snow" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d5e8d6"/>
+    </radialGradient>
+    <linearGradient id="tier" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#46c072"/>
+      <stop offset="100%" stop-color="#1c6b38"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#snow)"/>
+  <polygon points="100.0,26.0 104.2,38.2 117.1,38.4 106.8,46.2 110.6,58.6 100.0,51.2 89.4,58.6 93.2,46.2 82.9,38.4 95.8,38.2" fill="#f2c14e" stroke="#a87b12" stroke-width="1"/>
+  <polygon points="100,58 152,112 48,112" fill="url(#tier)"/>
+  <polygon points="100,84 164,140 36,140" fill="#1f7a3e"/>
+  <polygon points="100,110 174,172 26,172" fill="#145c30"/>
+  <rect x="91" y="170" width="18" height="18" rx="2" fill="#6b3a22"/>
+  <circle cx="100" cy="100" r="7" fill="#e23b32"/>
+  <circle cx="76" cy="126" r="6.5" fill="#f2c14e"/>
+  <circle cx="126" cy="124" r="6.5" fill="#2f6fcd"/>
+  <circle cx="88" cy="152" r="6.5" fill="#f2c14e"/>
+  <circle cx="124" cy="154" r="6.5" fill="#e23b32"/>
+  <circle cx="62" cy="156" r="5.5" fill="#c4316c"/>
+  <circle cx="146" cy="150" r="5.5" fill="#f2c14e"/>
+  <circle cx="108" cy="128" r="3.5" fill="#fff" opacity="0.85"/>
+  <circle cx="70" cy="148" r="2" fill="#fff" opacity="0.7"/>
+</svg>
