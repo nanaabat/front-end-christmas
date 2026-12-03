@@ -52,16 +52,11 @@ To use your own pictures, replace one of those files, or change its `src` / `url
 
 ## Publish on GitHub Pages
 
-Every push to `master` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The workflow uploads this folder and deploys it with GitHub Actions.
+Pushes to `master` run [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The build job uploads this folder as the `github-pages` artifact. The deploy job waits for that build, then publishes the site. GitHub Pages is set to **GitHub Actions**, and the card is at https://nanaabat.github.io/front-end-christmas/ after a successful deploy.
 
-GitHub Pages is not enabled on this repository yet. After the pull request is merged, turn it on once:
+If a run reports that Pages is not configured, open **Settings → Pages** and set **Source** to **GitHub Actions**, then rerun the workflow.
 
-1. Open **Settings → Pages**.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-
-The workflow cannot change that setting on its own. The following push to `master` publishes the card. You can also open the **Actions** tab and run **Deploy static content to Pages** by hand.
-
-The home page is `index.html` (the old file was `app.html`), which is the address GitHub Pages serves for the project site.
+The home page is `index.html` (the old file was `app.html`).
 
 ## Preview locally
 
